@@ -1,3 +1,5 @@
+import "./PrivacyPage.scss";
+
 const PrivacyPage = () => {
   return (
     <main className="privacy">
