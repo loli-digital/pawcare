@@ -1,27 +1,30 @@
-@use "@/styles/abstract/variables" as *;
+@use "@/styles/abstracts/variables" as *;
 
 .privacy {
-  padding: 6rem 0;
+  padding: $space-2xl $space-4xl;
 }
 
 .privacy__header {
-  margin-bottom: 3rem;
+  margin-bottom: $space-2xl;
 }
 
 .privacy__title {
-  margin-bottom: 0.5rem;
+  margin-bottom: $space-xl;
 }
 
 .privacy__description {
+  text-align: center;
   color: $color-text-secondary;
 }
 
 .privacy__section {
-  margin-bottom: 2rem;
+  margin-bottom: $space-xl;
 }
 
 .privacy__section h2 {
-  margin-bottom: 1rem;
+  margin-bottom: $space-md;
+  text-align: left;
+  font-size: $font-size-h2-mobile;
 }
 
 .privacy__section p {
