@@ -11,6 +11,7 @@ const LandingPage = lazy(() => import("./pages/Landing/LandingPage"));
 function App() {
   return (
     <Routes>
+      {/* LandingPage */}
       <Route element={<PublicLayout />}>
         <Route
           path="/"
