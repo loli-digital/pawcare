@@ -1,5 +1,6 @@
 import "./App.css";
-import { Navbar, Footer, LandingPageSkeleton } from "@/components";
+import { LandingPageSkeleton } from "@/components";
+import { PublicLayout } from "./layouts/PublicLayout";
 
 import { Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
@@ -9,24 +10,18 @@ const LandingPage = lazy(() => import("./pages/Landing/LandingPage"));
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <main>
-        {/* Routes */}
-        <Routes>
-          {/* Landing Page */}
-          <Route
-            path="/"
-            element={
-              <Suspense fallback={<LandingPageSkeleton />}>
-                <LandingPage />
-              </Suspense>
-            }
-          />
-        </Routes>
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<LandingPageSkeleton />}>
+              <LandingPage />
+            </Suspense>
+          }
+        />
+      </Route>
+    </Routes>
   );
 }
 
