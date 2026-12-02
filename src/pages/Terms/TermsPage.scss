@@ -1,27 +1,30 @@
-@use "@styles/abstract/variables" as *;
+@use "@/styles/abstracts/variables" as *;
 
 .terms {
-  padding: 6rem 0;
+  padding: $space-2xl $space-4xl;
 }
 
 .terms__header {
-  margin-bottom: 3rem;
+  margin-bottom: $space-2xl;
 }
 
 .terms__title {
-  margin-bottom: 0.5rem;
+  margin-bottom: $space-xl;
 }
 
 .terms__description {
+  text-align: center;
   color: $color-text-secondary;
 }
 
 .terms__section {
-  margin-bottom: 2rem;
+  margin-bottom: $space-xl;
 }
 
 .terms__section h2 {
-  margin-bottom: 1rem;
+  margin-bottom: $space-md;
+  text-align: left;
+  font-size: $font-size-h2-mobile;
 }
 
 .terms__section p {
