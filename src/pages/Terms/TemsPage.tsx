@@ -1,3 +1,5 @@
+import "./TermsPage.scss";
+
 const TermsPage = () => {
   return (
     <main className="terms">
