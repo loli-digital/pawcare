@@ -1,3 +1,5 @@
+import "./ContactPage.scss";
+
 const ContactPage = () => {
   return (
     <main className="contact">
