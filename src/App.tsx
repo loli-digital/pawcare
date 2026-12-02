@@ -1,12 +1,30 @@
 import "./App.css";
-import LandingPage from "./pages/Landing/LandingPage";
-import { Navbar, Footer } from "@/components";
+import { Navbar, Footer, LandingPageSkeleton } from "@/components";
+
+import { Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+
+// Landing Page
+const LandingPage = lazy(() => import("./pages/Landing/LandingPage"));
 
 function App() {
   return (
     <>
       <Navbar />
-      <LandingPage />
+      <main>
+        {/* Routes */}
+        <Routes>
+          {/* Landing Page */}
+          <Route
+            path="/"
+            element={
+              <Suspense fallback={<LandingPageSkeleton />}>
+                <LandingPage />
+              </Suspense>
+            }
+          />
+        </Routes>
+      </main>
       <Footer />
     </>
   );
