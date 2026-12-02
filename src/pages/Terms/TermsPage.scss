@@ -1,7 +1,15 @@
 @use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
 
 .terms {
-  padding: $space-2xl $space-4xl;
+  padding: $space-xl;
+  @include laptop {
+    padding: $space-2xl 10rem;
+  }
+
+  @include desktop {
+    padding: $space-2xl 20rem;
+  }
 }
 
 .terms__header {
