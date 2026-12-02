@@ -1,0 +1,445 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+.landing-skeleton {
+  width: 100%;
+  padding: $space-3xl 0;
+
+  &__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &__wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-2xl;
+
+    @include laptop {
+      gap: $space-4xl;
+    }
+  }
+
+  &__section {
+    width: 100%;
+    max-width: $container-xl;
+    margin: 0 auto;
+    padding: 0 $space-md;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    @include laptop {
+      padding: 0 $space-xl;
+    }
+  }
+
+  &__line {
+    border-radius: $radius-s;
+    background: linear-gradient(
+      90deg,
+      $color-surface-secondary 25%,
+      rgba($color-primary, 0.08) 50%,
+      $color-surface-secondary 75%
+    );
+    background-size: 200% 100%;
+    animation: landing-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  &__hero {
+    min-height: 18rem;
+    justify-content: center;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    width: 7rem;
+    height: 1.5rem;
+    margin-bottom: $space-lg;
+    border-radius: 999px;
+  }
+
+  &__hero-title {
+    width: min(100%, 38rem);
+    height: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: $space-sm;
+  }
+
+  &__hero-title--short {
+    width: min(76%, 29rem);
+    margin-bottom: $space-lg;
+  }
+
+  &__copy {
+    width: min(100%, $container-sm);
+    height: 1rem;
+    margin-bottom: $space-sm;
+  }
+
+  &__copy--short {
+    width: min(74%, 27rem);
+  }
+
+  &__hero-actions {
+    margin-top: $space-lg;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: $space-sm;
+  }
+
+  &__button {
+    width: 9rem;
+    height: 3.25rem;
+    background-color: $color-primary;
+    background-image: linear-gradient(
+      90deg,
+      rgba($color-primary, 0.8) 25%,
+      rgba($color-surface, 0.3) 50%,
+      rgba($color-primary, 0.8) 75%
+    );
+  }
+
+  &__button--secondary {
+    background-color: $color-bg-primary;
+    background-image: linear-gradient(
+      90deg,
+      $color-bg-primary 25%,
+      rgba($color-primary, 0.12) 50%,
+      $color-bg-primary 75%
+    );
+  }
+
+  &__section-title {
+    width: min(80%, 24rem);
+    height: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: $space-md;
+  }
+
+  &__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+  }
+
+  &__grid--benefits {
+    margin-top: $space-lg;
+
+    @include tablet {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__grid--functionalities {
+    margin-top: $space-lg;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include desktop-xl {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__card {
+    width: 100%;
+    padding: $space-md;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-m;
+    background-color: $color-surface;
+    box-shadow: $shadow-s;
+  }
+
+  &__benefit-card {
+    min-height: 12rem;
+
+    @include tablet {
+      min-height: 16rem;
+      padding: $space-lg;
+    }
+  }
+
+  &__icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: $radius-s;
+    background-color: $color-bg-primary;
+    background-image: linear-gradient(
+      90deg,
+      $color-bg-primary 25%,
+      rgba($color-primary, 0.14) 50%,
+      $color-bg-primary 75%
+    );
+  }
+
+  &__card-title {
+    width: 68%;
+    height: 1.125rem;
+  }
+
+  &__card-copy {
+    width: 100%;
+    height: 0.75rem;
+  }
+
+  &__card-copy--short {
+    width: 72%;
+  }
+
+  &__functionality-card {
+    min-height: 10rem;
+    flex-direction: row;
+    align-items: flex-start;
+
+    @include laptop {
+      min-height: 11rem;
+    }
+  }
+
+  &__card-content {
+    width: 100%;
+    padding-top: $space-xs;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__grid--steps {
+    margin-top: $space-lg;
+
+    @include laptop {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__step-card {
+    min-height: 8rem;
+
+    @include laptop {
+      min-height: 11rem;
+      padding: $space-lg;
+    }
+  }
+
+  &__preview {
+    max-width: $container-lg;
+  }
+
+  &__dashboard {
+    width: 100%;
+    max-width: $container-lg;
+    min-height: 18rem;
+    margin-top: $space-lg;
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    border: 1px solid $color-border;
+    border-radius: $radius-l;
+    background-color: $color-surface;
+    box-shadow: $shadow-m;
+
+    @include tablet {
+      min-height: 25rem;
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+  }
+
+  &__dashboard-sidebar {
+    display: none;
+    padding: $space-lg;
+    flex-direction: column;
+    gap: $space-lg;
+    border-right: 1px solid $color-border;
+    background-color: $color-surface-secondary;
+
+    @include tablet {
+      display: flex;
+    }
+  }
+
+  &__dashboard-logo {
+    width: 7rem;
+    height: 1.5rem;
+  }
+
+  &__dashboard-nav {
+    width: 100%;
+    height: 1.75rem;
+  }
+
+  &__dashboard-content {
+    min-width: 0;
+    padding: $space-md;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+
+    @include tablet {
+      padding: $space-xl;
+      gap: $space-lg;
+    }
+  }
+
+  &__dashboard-heading {
+    width: 52%;
+    height: 1.75rem;
+  }
+
+  &__dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-sm;
+
+    @include tablet {
+      gap: $space-md;
+    }
+  }
+
+  &__dashboard-card,
+  &__dashboard-chart {
+    padding: $space-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    border: 1px solid $color-border;
+    border-radius: $radius-s;
+    background-color: $color-surface;
+
+    @include tablet {
+      padding: $space-md;
+    }
+  }
+
+  &__dashboard-label {
+    width: 78%;
+    height: 0.625rem;
+  }
+
+  &__dashboard-value {
+    width: 52%;
+    height: 1.25rem;
+  }
+
+  &__dashboard-chart {
+    min-height: 9rem;
+    flex: 1;
+  }
+
+  &__chart-bars {
+    height: 6rem;
+    margin-top: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: $space-md;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__chart-bar {
+    width: 12%;
+    height: 55%;
+    border-radius: $radius-s $radius-s 0 0;
+    background-color: rgba($color-primary, 0.2);
+
+    &:nth-child(2) {
+      height: 78%;
+    }
+
+    &:nth-child(3) {
+      height: 64%;
+    }
+  }
+
+  &__cta {
+    width: 100%;
+    min-height: 19rem;
+    padding: $space-xl $space-md;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba($color-primary, 0.08);
+    box-shadow: $shadow-s;
+  }
+
+  &__cta-title {
+    width: min(80%, 25rem);
+    height: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: $space-md;
+  }
+
+  &__cta-button {
+    width: 10rem;
+    height: 3.25rem;
+    margin-top: $space-lg;
+    background-color: $color-primary;
+  }
+
+  &__faq {
+    margin-bottom: $space-2xl;
+  }
+
+  &__faq-list {
+    width: 100%;
+    max-width: $container-sm;
+    margin-top: $space-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__faq-item {
+    min-height: 4rem;
+    padding: $space-md $space-lg;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-m;
+    background-color: $color-surface;
+  }
+
+  &__faq-question {
+    width: min(75%, 24rem);
+    height: 1rem;
+  }
+
+  &__faq-chevron {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    border-radius: 2px;
+    background-color: $color-surface-secondary;
+  }
+}
+
+@keyframes landing-skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-skeleton__line {
+    animation: none;
+  }
+}
