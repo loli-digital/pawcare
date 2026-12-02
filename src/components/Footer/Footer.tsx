@@ -8,11 +8,14 @@ export function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <img
-              src="/pawcare-logo.svg"
-              alt="PawCare"
-              className="footer__logo"
-            />
+            <div className="brand__container">
+              <img
+                src="/pawcare-logo.svg"
+                alt="PawCare"
+                className="footer__logo"
+              />
+              <p className="brand__title">PawCare</p>
+            </div>
             <p className="footer__text">{footerBrand.description}</p>
           </div>
 
