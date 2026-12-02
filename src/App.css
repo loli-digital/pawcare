@@ -1,1 +1,44 @@
 
+.load__privacy,
+.load__terms,
+.load__contact {
+  box-sizing: border-box;
+  min-height: 60vh;
+  padding: 3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  color: #475569;
+  font-family: Inter, sans-serif;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.load__privacy::before,
+.load__terms::before,
+.load__contact::before {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid #ece2fd;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  content: "";
+  animation: loading-spinner 0.8s linear infinite;
+}
+
+@keyframes loading-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load__privacy::before,
+  .load__terms::before,
+  .load__contact::before {
+    animation: none;
+  }
+}
