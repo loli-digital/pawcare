@@ -11,14 +11,14 @@ export function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <div className="brand__container">
+            <Link className="brand__container" to="/" aria-label="Ir al inicio">
               <img
                 src="/pawcare-logo.svg"
                 alt="PawCare"
                 className="footer__logo"
               />
-              <p className="brand__title">PawCare</p>
-            </div>
+              <span className="brand__title">PawCare</span>
+            </Link>
             <p className="footer__text">{footerBrand.description}</p>
           </div>
 
