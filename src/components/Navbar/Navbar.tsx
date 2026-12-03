@@ -47,7 +47,11 @@ export function Navbar() {
           >
             Iniciar sesión
           </Button>
-          <Button>Crear cuenta</Button>
+          <Button
+            onClick={() => navigate("/register")}
+          >
+            Crear cuenta
+          </Button>
         </div>
 
         {/* Mobile navbar */}
@@ -91,7 +95,14 @@ export function Navbar() {
             >
               Iniciar sesión
             </Button>
-            <Button>Crear cuenta</Button>
+            <Button
+              onClick={() => {
+                setIsMenuOpen(false);
+                navigate("/register");
+              }}
+            >
+              Crear cuenta
+            </Button>
           </div>
         </div>
       )}
