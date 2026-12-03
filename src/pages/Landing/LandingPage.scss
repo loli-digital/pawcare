@@ -56,7 +56,6 @@
 .functionalities > p,
 .dashboard-preview > p,
 .how-it-works > p,
-.cta__text > p,
 .faqs > p {
   text-align: center;
 }
@@ -185,39 +184,137 @@
 
 // CTA
 .cta {
-  width: 100%;
-  height: 30rem;
-  padding: $space-md;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  width: calc(100% - #{$space-md * 2});
+  max-width: $container-xl;
+  min-height: 24rem;
+  margin: 0 auto;
+  padding: clamp($space-xl, 5vw, $space-3xl);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba($color-surface, 0.2);
+  border-radius: 2rem;
+  background: linear-gradient(
+    115deg,
+    #5b21b6 0%,
+    $color-primary 58%,
+    #8b5cf6 100%
+  );
+  box-shadow: 0 1.25rem 3rem rgba($color-primary, 0.2);
 
-  background-color: rgba(124, 58, 237, 0.25);
-  box-shadow: $shadow-m;
+  &::before {
+    position: absolute;
+    top: -13rem;
+    right: -7rem;
+    width: 31rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba($color-surface, 0.14);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2.5rem rgba($color-surface, 0.035),
+      0 0 0 5rem rgba($color-surface, 0.025);
+    content: "";
+    pointer-events: none;
+  }
 
   &__content {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.85fr);
     align-items: center;
-
-    .cta__image {
-      width: 100%;
-      max-width: 15rem;
-    }
+    gap: clamp($space-lg, 5vw, $space-3xl);
+    position: relative;
+    z-index: 1;
   }
 
   &__text {
-    max-width: $container-xl;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: $space-md;
-    padding-right: $space-md;
+    max-width: 42rem;
+
+    h2 {
+      max-width: 15ch;
+      margin-bottom: $space-md;
+      color: $color-surface;
+      font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+      line-height: 1.12;
+      text-align: left;
+    }
 
     p {
+      max-width: 34rem;
+      margin-bottom: $space-lg;
+      color: rgba($color-surface, 0.88);
+      font-size: 1.0625rem;
+      text-align: left;
+    }
+  }
+
+  .cta__button {
+    color: $color-primary-hover;
+    border-color: $color-surface;
+    background-color: $color-surface;
+    min-height: 3.25rem;
+    padding-right: $space-lg;
+    padding-left: $space-lg;
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.16);
+
+    &:hover:not(:disabled) {
+      color: $color-primary-hover;
+      border-color: rgba($color-surface, 0.85);
+      background-color: rgba($color-surface, 0.92);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 23rem;
+    justify-self: center;
+    filter: drop-shadow(0 1rem 1.5rem rgba(35, 18, 68, 0.2));
+  }
+
+  @include laptop {
+    width: calc(100% - #{$space-xl * 2});
+  }
+
+  @media (max-width: 48rem) {
+    width: calc(100% - #{$space-lg * 2});
+    min-height: 0;
+    padding: $space-xl $space-lg;
+    border-radius: 1.5rem;
+
+    &::before {
+      top: auto;
+      right: -11rem;
+      bottom: -18rem;
+    }
+
+    &__content {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: $space-md;
+    }
+
+    &__text {
       text-align: center;
+
+      h2 {
+        max-width: none;
+        text-align: center;
+      }
+
+      p {
+        margin-right: auto;
+        margin-left: auto;
+        text-align: center;
+      }
+    }
+
+    &__button {
+      width: 100%;
+      max-width: 24rem;
+    }
+
+    &__image {
+      width: min(100%, 14rem);
     }
   }
 }
