@@ -1,8 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { footerBrand, footerLinks } from "@/data";
 import "./Footer.scss";
 
 export function Footer() {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
+
   return (
     <footer className="footer">
       <div className="container">
@@ -19,17 +22,19 @@ export function Footer() {
             <p className="footer__text">{footerBrand.description}</p>
           </div>
 
-          <nav className="footer__nav">
-            <h3 className="footer__title">Navegación</h3>
+          {isHomePage && (
+            <nav className="footer__nav">
+              <h3 className="footer__title">Navegación</h3>
 
-            <ul className="footer__list">
-              {footerLinks.navigation.map((navigationLink) => (
-                <li key={navigationLink.id}>
-                  <a href={navigationLink.href}>{navigationLink.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+              <ul className="footer__list">
+                {footerLinks.navigation.map((navigationLink) => (
+                  <li key={navigationLink.id}>
+                    <a href={navigationLink.href}>{navigationLink.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           <div className="footer__account">
             <h3 className="footer__title">Cuenta</h3>
