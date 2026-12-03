@@ -11,10 +11,14 @@ import {
   faqsSection,
   faqs,
 } from "@/data";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components";
 import dogAndCat from "@/assets/images/dog-and-cat-CTA.svg";
+import { ArrowRight } from "lucide-react";
 
 function LandingPage() {
+  const navigate = useNavigate();
+
   return (
     <main className="landing">
       <div className="landing__wrapper">
@@ -105,16 +109,29 @@ function LandingPage() {
           </div>
         </section>
         {/* CTA */}
-        <section className="cta">
+        <section className="cta" aria-labelledby="cta-title">
           <div className="cta__content">
             <div className="cta__text">
-              <h2>{cta.title}</h2>
+              <h2 id="cta-title">{cta.title}</h2>
               <p>{cta.description}</p>
+              <Button
+                className="cta__button"
+                variant="outline"
+                size="lg"
+                onClick={() => navigate("/register")}
+              >
+                Crear cuenta
+                <ArrowRight size={18} aria-hidden="true" />
+              </Button>
             </div>
 
-            <img src={dogAndCat} alt="Perro y gato juntos" aria-hidden="true" className="cta__image"/>
+            <img
+              src={dogAndCat}
+              alt=""
+              aria-hidden="true"
+              className="cta__image"
+            />
           </div>
-            <Button>Crear cuenta</Button>
         </section>
         {/* FAQ's */}
         <section className="faqs" id="faqs">
