@@ -13,6 +13,9 @@ const Privacy = lazy(() => import("./pages/Privacy/PrivacyPage"));
 const Terms = lazy(() => import("./pages/Terms/TemsPage"));
 const Contact = lazy(() => import("./pages/Contact/ContactPage"));
 
+// Login
+const Login = lazy(() => import("./pages/Login/Login"));
+
 function App() {
   return (
     <>
@@ -25,6 +28,20 @@ function App() {
             element={
               <Suspense fallback={<LandingPageSkeleton />}>
                 <LandingPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <Suspense
+                fallback={
+                  <div className="load__login">
+                    Cargando inicio de sesión...
+                  </div>
+                }
+              >
+                <Login />
               </Suspense>
             }
           />
