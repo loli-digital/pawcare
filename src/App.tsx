@@ -1,5 +1,5 @@
 import "./App.css";
-import { LandingPageSkeleton } from "@/components";
+import { LandingPageSkeleton, ScrollToTop } from "@/components";
 import { PublicLayout } from "./layouts/PublicLayout";
 
 import { Routes, Route } from "react-router-dom";
@@ -15,62 +15,65 @@ const Contact = lazy(() => import("./pages/Contact/ContactPage"));
 
 function App() {
   return (
-    <Routes>
-      {/* LandingPage */}
-      <Route element={<PublicLayout />}>
-        <Route
-          path="/"
-          element={
-            <Suspense fallback={<LandingPageSkeleton />}>
-              <LandingPage />
-            </Suspense>
-          }
-        />
-        {/* Legal */}
-        <Route
-          path="/privacy"
-          element={
-            <Suspense
-              fallback={
-                <div className="load__privacy">
-                  Cargando política de privacidad...
-                </div>
-              }
-            >
-              <Privacy />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/terms"
-          element={
-            <Suspense
-              fallback={
-                <div className="load__terms">
-                  Cargando términos y condiciones...
-                </div>
-              }
-            >
-              <Terms />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/contact"
-          element={
-            <Suspense
-              fallback={
-                <div className="load__contact">
-                  Cargando página de contacto...
-                </div>
-              }
-            >
-              <Contact />
-            </Suspense>
-          }
-        />
-      </Route>
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        {/* LandingPage */}
+        <Route element={<PublicLayout />}>
+          <Route
+            path="/"
+            element={
+              <Suspense fallback={<LandingPageSkeleton />}>
+                <LandingPage />
+              </Suspense>
+            }
+          />
+          {/* Legal */}
+          <Route
+            path="/privacy"
+            element={
+              <Suspense
+                fallback={
+                  <div className="load__privacy">
+                    Cargando política de privacidad...
+                  </div>
+                }
+              >
+                <Privacy />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/terms"
+            element={
+              <Suspense
+                fallback={
+                  <div className="load__terms">
+                    Cargando términos y condiciones...
+                  </div>
+                }
+              >
+                <Terms />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <Suspense
+                fallback={
+                  <div className="load__contact">
+                    Cargando página de contacto...
+                  </div>
+                }
+              >
+                <Contact />
+              </Suspense>
+            }
+          />
+        </Route>
+      </Routes>
+    </>
   );
 }
 
