@@ -13,8 +13,9 @@ const Privacy = lazy(() => import("./pages/Privacy/PrivacyPage"));
 const Terms = lazy(() => import("./pages/Terms/TemsPage"));
 const Contact = lazy(() => import("./pages/Contact/ContactPage"));
 
-// Login
+// Login & Register
 const Login = lazy(() => import("./pages/Login/Login"));
+const Register = lazy(() => import("./pages/Register/Register"));
 
 function App() {
   return (
@@ -42,6 +43,18 @@ function App() {
                 }
               >
                 <Login />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <Suspense
+                fallback={
+                  <div className="load__login">Cargando registro...</div>
+                }
+              >
+                <Register />
               </Suspense>
             }
           />
