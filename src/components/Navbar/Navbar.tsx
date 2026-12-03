@@ -2,7 +2,7 @@ import { navigationLinks } from "@/data";
 import { Button } from "@/components";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.scss";
 
 export function Navbar() {
@@ -15,13 +15,13 @@ export function Navbar() {
     <header className="navbar">
       <div className="navbar__container">
         {/* Logo */}
-        <a className="navbar__logo" href="/" aria-label="Ir al inicio">
+        <Link className="navbar__logo" to="/" aria-label="Ir al inicio">
           <img
             src="/pawcare-logo.svg"
             alt="PawCare"
             className="navbar__logo-image"
           />
-        </a>
+        </Link>
 
         {/* Navbar */}
         {isHomePage && (
