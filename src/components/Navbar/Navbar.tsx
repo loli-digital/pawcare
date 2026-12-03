@@ -2,10 +2,14 @@ import { navigationLinks } from "@/data";
 import { Button } from "@/components";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import "./Navbar.scss";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
 
   return (
     <header className="navbar">
@@ -20,17 +24,19 @@ export function Navbar() {
         </a>
 
         {/* Navbar */}
-        <nav className="navbar__nav" aria-label="Navegación principal">
-          <ul className="navbar__nav-list">
-            {navigationLinks.map((navLink) => (
-              <li className="navbar__nav-item" key={navLink.id}>
-                <a className="navbar__link" href={navLink.href}>
-                  {navLink.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {isHomePage && (
+          <nav className="navbar__nav" aria-label="Navegación principal">
+            <ul className="navbar__nav-list">
+              {navigationLinks.map((navLink) => (
+                <li className="navbar__nav-item" key={navLink.id}>
+                  <a className="navbar__link" href={navLink.href}>
+                    {navLink.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         {/* Buttons Desktop */}
         <div className="navbar__actions">
