@@ -1,0 +1,252 @@
+@use "@/styles/abstracts/variables" as *;
+
+.register {
+  display: grid;
+  min-height: calc(100vh - 8rem);
+  place-items: center;
+  padding: $space-2xl $space-md;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba($color-primary, 0.08), transparent 55%),
+    $color-bg;
+}
+
+.register__card {
+  width: min(100%, 30rem);
+  padding: clamp($space-lg, 6vw, $space-2xl);
+  border: 1px solid $color-border;
+  border-radius: $radius-l;
+  background-color: $color-surface;
+  box-shadow: $shadow-m;
+}
+
+.register__brand {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  margin: 0 auto $space-lg;
+  color: $color-text;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  img {
+    width: 2.25rem;
+    height: 2.25rem;
+    object-fit: contain;
+  }
+
+  &:focus-visible {
+    border-radius: $radius-s;
+    outline: 2px solid $color-primary;
+    outline-offset: 4px;
+  }
+}
+
+.register__header {
+  margin-bottom: $space-xl;
+  text-align: center;
+}
+
+.register__title {
+  padding-bottom: $space-sm;
+  font-size: clamp(1.75rem, 5vw, 2rem);
+}
+
+.register__description {
+  color: $color-text-secondary;
+  font-size: 0.9375rem;
+}
+
+.register__form {
+  display: grid;
+  gap: $space-md;
+}
+
+.register__field {
+  display: grid;
+  gap: $space-sm;
+
+  label {
+    color: $color-text;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-s;
+    background-color: $color-surface;
+    color: $color-text;
+    font: inherit;
+    font-size: 0.9375rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: $color-text-tertiary;
+    }
+
+    &:focus {
+      border-color: $color-primary;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: $color-danger;
+    }
+  }
+}
+
+.register__password-input {
+  position: relative;
+
+  input {
+    padding-right: 3.25rem;
+  }
+}
+
+.register__visibility-button {
+  position: absolute;
+  top: 50%;
+  right: $space-sm;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: $radius-s;
+  background: transparent;
+  color: $color-text-tertiary;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-surface-secondary;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 1px;
+  }
+}
+
+.register__hint,
+.register__error {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.register__hint {
+  color: $color-text-tertiary;
+}
+
+.register__error {
+  color: $color-danger;
+}
+
+.register__terms {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+  margin-top: $space-xs;
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+    margin-top: 0.2rem;
+    accent-color: $color-primary;
+    cursor: pointer;
+  }
+
+  label {
+    color: $color-text-secondary;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  a {
+    color: $color-primary;
+    font-weight: 600;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: $color-primary-hover;
+    }
+
+    &:focus-visible {
+      border-radius: 2px;
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.register__terms-error {
+  margin-top: -$space-sm;
+}
+
+.register__submit {
+  min-height: 3.25rem;
+  margin-top: $space-xs;
+}
+
+.register__spinner {
+  animation: register-spin 0.8s linear infinite;
+}
+
+.register__status {
+  min-height: 1.25rem;
+  color: $color-text-secondary;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.register__login {
+  margin-top: $space-md;
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+  text-align: center;
+
+  a {
+    color: $color-primary;
+    font-weight: 600;
+
+    &:hover {
+      color: $color-primary-hover;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      border-radius: 2px;
+      outline: 2px solid $color-primary;
+      outline-offset: 3px;
+    }
+  }
+}
+
+@keyframes register-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 30rem) {
+  .register {
+    min-height: calc(100vh - 6rem);
+    padding: $space-xl $space-md;
+  }
+
+  .register__card {
+    padding: $space-lg;
+  }
+}
