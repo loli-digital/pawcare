@@ -2,13 +2,14 @@ import { navigationLinks } from "@/data";
 import { Button } from "@/components";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.scss";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const isHomePage = pathname === "/";
 
   return (
@@ -40,7 +41,12 @@ export function Navbar() {
 
         {/* Buttons Desktop */}
         <div className="navbar__actions">
-          <Button className="button--secondary">Iniciar sesión</Button>
+          <Button
+            className="button--secondary"
+            onClick={() => navigate("/login")}
+          >
+            Iniciar sesión
+          </Button>
           <Button>Crear cuenta</Button>
         </div>
 
@@ -76,7 +82,15 @@ export function Navbar() {
           </nav>
 
           <div className="navbar__mobile-actions">
-            <Button className="button--secondary">Iniciar sesión</Button>
+            <Button
+              className="button--secondary"
+              onClick={() => {
+                setIsMenuOpen(false);
+                navigate("/login");
+              }}
+            >
+              Iniciar sesión
+            </Button>
             <Button>Crear cuenta</Button>
           </div>
         </div>
