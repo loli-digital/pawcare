@@ -1,0 +1,157 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+@use "@/styles/abstracts/breakpoints" as *;
+
+.pet-form-skeleton {
+  width: 100%;
+  padding: $space-xl $space-md;
+
+  @include laptop {
+    padding: $space-2xl $space-xl;
+  }
+
+  &__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &__card {
+    width: 100%;
+    max-width: $container-md;
+    margin: 0 auto;
+    padding: clamp($space-lg, 5vw, $space-2xl);
+    display: grid;
+    gap: $space-xl;
+    border: 1px solid $color-border;
+    border-radius: $radius-l;
+    background-color: $color-surface;
+    box-shadow: $shadow-s;
+  }
+
+  &__line {
+    border-radius: $radius-s;
+    background: linear-gradient(
+      90deg,
+      $color-surface-secondary 25%,
+      rgba($color-primary, 0.08) 50%,
+      $color-surface-secondary 75%
+    );
+    background-size: 200% 100%;
+    animation: pet-form-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  &__section {
+    display: grid;
+    gap: $space-lg;
+    padding-bottom: $space-xl;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__legend {
+    width: min(45%, 14rem);
+    height: 1.25rem;
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-lg;
+  }
+
+  &__field {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: $space-sm;
+  }
+
+  &__label {
+    width: min(60%, 9rem);
+    height: 0.75rem;
+  }
+
+  &__control {
+    width: 100%;
+    height: 3rem;
+    border: 1px solid $color-border;
+    background-color: $color-surface;
+  }
+
+  &__control--textarea {
+    height: 7rem;
+  }
+
+  &__file-control {
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    padding: $space-sm;
+    border: 1px solid $color-border;
+    border-radius: $radius-s;
+  }
+
+  &__file-button {
+    width: 6rem;
+    height: 2rem;
+    flex: 0 0 auto;
+  }
+
+  &__file-name {
+    width: min(45%, 8rem);
+    height: 0.75rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__submit {
+    width: 10rem;
+    height: 3.25rem;
+    background-color: rgba($color-primary, 0.2);
+  }
+}
+
+@keyframes pet-form-skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: $mobile-xl) {
+  .pet-form-skeleton {
+    padding: $space-lg $space-md;
+
+    &__card {
+      padding: $space-lg;
+    }
+
+    &__fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $space-md;
+    }
+
+    &__submit {
+      width: 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-form-skeleton__line {
+    animation: none;
+  }
+}
