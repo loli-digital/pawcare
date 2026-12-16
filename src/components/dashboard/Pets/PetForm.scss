@@ -1,0 +1,111 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/breakpoints" as *;
+
+.pets-form {
+  display: grid;
+  gap: $space-xl;
+  width: min(100% - #{$space-md * 2}, $container-md);
+  margin: $space-2xl auto;
+  padding: clamp($space-lg, 5vw, $space-2xl);
+  border: 1px solid $color-border;
+  border-radius: $radius-l;
+  background-color: $color-surface;
+  box-shadow: $shadow-s;
+}
+
+.pets-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-lg;
+}
+
+.pets-form__field {
+  display: grid;
+  align-content: start;
+  gap: $space-sm;
+
+  label {
+    color: $color-text;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    .pets-form__required {
+      color: $color-danger;
+    }
+
+    .pets-form__optional {
+      color: $color-text-tertiary;
+      font-size: 0.8125rem;
+      font-weight: 400;
+    }
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-s;
+    background-color: $color-surface;
+    color: $color-text;
+    font: inherit;
+    font-size: 0.9375rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: $color-text-tertiary;
+    }
+
+    &:focus-visible {
+      border-color: $color-primary;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+    }
+  }
+
+  input[type="file"] {
+    height: auto;
+    padding: $space-sm;
+    color: $color-text-secondary;
+
+    &::file-selector-button {
+      min-height: 2rem;
+      margin-right: $space-md;
+      padding: 0 $space-md;
+      border: 0;
+      border-radius: $radius-s;
+      background-color: $color-surface-secondary;
+      color: $color-text;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+}
+
+.pets-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: $mobile-xl) {
+  .pets-form {
+    width: calc(100% - #{$space-md * 2});
+    margin: $space-xl auto;
+    padding: $space-lg;
+  }
+
+  .pets-form__fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-md;
+  }
+
+  .pets-form__actions {
+    .button {
+      width: 100%;
+    }
+  }
+}
