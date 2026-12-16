@@ -11,7 +11,7 @@ import {
   faqsSection,
   faqs,
 } from "@/data";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components";
 import dogAndCat from "@/assets/images/dog-and-cat-CTA.svg";
 import { ArrowRight } from "lucide-react";
@@ -26,6 +26,17 @@ function LandingPage() {
         <section className="hero">
           <h1>{hero.title}</h1>
           <p>{hero.description}</p>
+          <div className="hero__grid">
+            <Link className="button button--primary button--lg" to="/register">
+              Empieza gratis
+            </Link>
+            <a
+              className="button button--secondary button--lg"
+              href="#dashboard-preview"
+            >
+              Ver demostración
+            </a>
+          </div>
         </section>
         {/* Benefits */}
         <section className="benefits" id="benefits">
@@ -77,7 +88,7 @@ function LandingPage() {
           </div>
         </section>
         {/* Dashboard preview */}
-        <section className="dashboard-preview">
+        <section className="dashboard-preview" id="dashboard-preview">
           <h2>Toda su información de un vistazo</h2>
           <p>
             Consulta fácilmente el estado de salud de tu mascota, sus próximas
