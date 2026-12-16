@@ -1,0 +1,139 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/breakpoints" as *;
+
+.new-pet-page {
+  min-height: calc(100vh - 4.5rem);
+  padding: clamp($space-xl, 5vw, $space-3xl) $space-md;
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      rgba($color-primary, 0.06),
+      transparent 55%
+    ),
+    $color-bg;
+}
+
+.new-pet-page__content {
+  width: 100%;
+  max-width: $container-md;
+  margin: 0 auto;
+}
+
+.new-pet-page__title {
+  margin: 0 0 $space-xl;
+  color: $color-text;
+  font-size: clamp(1.75rem, 4vw, $font-size-h2-desktop);
+  line-height: $h2-line-height;
+}
+
+.new-pet-page__content > form {
+  display: grid;
+  gap: $space-xl;
+  padding: clamp($space-lg, 5vw, $space-2xl);
+  border: 1px solid $color-border;
+  border-radius: $radius-l;
+  background-color: $color-surface;
+  box-shadow: $shadow-s;
+
+  fieldset {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-lg;
+    padding: 0 0 $space-xl;
+    border: 0;
+    border-bottom: 1px solid $color-border;
+  }
+
+  legend {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-bottom: $space-md;
+    color: $color-text;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: $h3-line-height;
+  }
+
+  fieldset > div {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: $space-sm;
+  }
+
+  label {
+    color: $color-text;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-s;
+    background-color: $color-surface;
+    color: $color-text;
+    font: inherit;
+    font-size: 0.9375rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:focus-visible {
+      border-color: $color-primary;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+    }
+  }
+
+  input[type="file"] {
+    height: auto;
+    padding: $space-sm;
+    color: $color-text-secondary;
+
+    &::file-selector-button {
+      min-height: 2rem;
+      margin-right: $space-md;
+      padding: 0 $space-md;
+      border: 0;
+      border-radius: $radius-s;
+      background-color: $color-surface-secondary;
+      color: $color-text;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+
+  > button {
+    min-width: 10rem;
+    justify-self: end;
+  }
+}
+
+@media (max-width: $mobile-xl) {
+  .new-pet-page {
+    padding: $space-xl $space-md;
+  }
+
+  .new-pet-page__title {
+    margin-bottom: $space-lg;
+  }
+
+  .new-pet-page__content > form {
+    padding: $space-lg;
+
+    fieldset {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $space-md;
+    }
+
+    > button {
+      width: 100%;
+    }
+  }
+}
