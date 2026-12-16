@@ -16,7 +16,11 @@ export function Navbar() {
     <header className="navbar">
       <div className="navbar__container">
         {/* Logo */}
-        <Link className="navbar__logo" to="/" aria-label="Ir al inicio">
+        <Link
+          className="navbar__logo"
+          to="/"
+          aria-label="Ir al inicio"
+        >
           <img
             src="/pawcare-logo.svg"
             alt="PawCare"
