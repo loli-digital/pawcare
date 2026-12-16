@@ -1,0 +1,377 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+.dashboard-skeleton {
+  width: 100%;
+  min-height: calc(100vh - 4.5rem);
+  padding: $space-xl $space-md;
+
+  @include laptop {
+    padding: $space-2xl $space-xl;
+  }
+
+  &__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &__content {
+    width: 100%;
+    max-width: $container-xl;
+    margin: 0 auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-lg;
+    margin-bottom: $space-xl;
+  }
+
+  &__header-copy {
+    display: grid;
+    flex: 1;
+    gap: $space-sm;
+  }
+
+  &__line {
+    border-radius: $radius-s;
+    background: linear-gradient(
+      90deg,
+      $color-surface-secondary 25%,
+      rgba($color-primary, 0.08) 50%,
+      $color-surface-secondary 75%
+    );
+    background-size: 200% 100%;
+    animation: dashboard-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  &__title {
+    width: min(60%, 20rem);
+    height: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  &__subtitle {
+    width: min(90%, 28rem);
+    height: 1rem;
+  }
+
+  &__header-action {
+    width: 7rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+  }
+
+  &__summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-md;
+    margin-bottom: $space-xl;
+
+    @include tablet {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__surface {
+    min-width: 0;
+    padding: $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-m;
+    background-color: $color-surface;
+    box-shadow: $shadow-s;
+
+    @include tablet {
+      padding: $space-lg;
+    }
+  }
+
+  &__summary-card {
+    display: grid;
+    gap: $space-md;
+  }
+
+  &__summary-heading {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+  }
+
+  &__summary-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    border-radius: $radius-s;
+  }
+
+  &__label {
+    width: 70%;
+    height: 0.75rem;
+  }
+
+  &__summary-value {
+    width: 42%;
+    height: 1.75rem;
+  }
+
+  &__caption {
+    width: 75%;
+    height: 0.625rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-md;
+
+    @include laptop {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-lg;
+    }
+  }
+
+  &__weight {
+    @include laptop {
+      grid-column: span 2;
+    }
+  }
+
+  &__card-header {
+    min-height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-md;
+    margin-bottom: $space-lg;
+  }
+
+  &__card-title {
+    width: min(65%, 12rem);
+    height: 1.125rem;
+  }
+
+  &__filter {
+    width: 6rem;
+    height: 2rem;
+  }
+
+  &__weight-summary {
+    display: grid;
+    gap: $space-sm;
+    margin-bottom: $space-md;
+  }
+
+  &__weight-value {
+    width: 7rem;
+    height: 2rem;
+  }
+
+  &__chart {
+    min-height: 12rem;
+    display: flex;
+    gap: $space-md;
+    padding-top: $space-lg;
+
+    @include tablet {
+      min-height: 15rem;
+    }
+  }
+
+  &__chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: $space-sm;
+  }
+
+  &__axis-tick {
+    width: 2rem;
+    height: 0.5rem;
+  }
+
+  &__chart-bars {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: $space-sm;
+    border-bottom: 1px solid $color-border;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(25% - 1px),
+      $color-border calc(25% - 1px),
+      $color-border 25%
+    );
+  }
+
+  &__chart-bar {
+    width: min(8%, 2.25rem);
+    height: 52%;
+    border-radius: $radius-s $radius-s 0 0;
+    background-color: rgba($color-primary, 0.14);
+
+    &:nth-child(2n) {
+      height: 72%;
+    }
+
+    &:nth-child(3n) {
+      height: 88%;
+    }
+
+    &:nth-child(4n) {
+      height: 62%;
+    }
+  }
+
+  &__list {
+    display: grid;
+  }
+
+  &__list-row {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    padding: $space-md 0;
+    border-top: 1px solid $color-border;
+  }
+
+  &__avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+  }
+
+  &__avatar--small {
+    width: 2rem;
+    height: 2rem;
+    border-radius: $radius-s;
+  }
+
+  &__row-copy {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    gap: $space-sm;
+  }
+
+  &__row-title {
+    width: min(90%, 12rem);
+    height: 0.75rem;
+  }
+
+  &__row-detail {
+    width: min(70%, 9rem);
+    height: 0.625rem;
+  }
+
+  &__row-date {
+    width: 3.5rem;
+    height: 1.5rem;
+    flex: 0 0 auto;
+  }
+
+  &__row-status {
+    width: 3rem;
+    height: 1.25rem;
+    flex: 0 0 auto;
+    border-radius: 999px;
+  }
+
+  &__action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-md;
+  }
+
+  &__quick-action {
+    min-height: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: $space-sm;
+    padding: $space-sm;
+    border: 1px solid $color-border;
+    border-radius: $radius-s;
+  }
+
+  &__action-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: $radius-s;
+  }
+
+  &__nutrition-content {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+  }
+
+  &__nutrition-illustration {
+    width: 4rem;
+    height: 4rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+  }
+
+  &__progress {
+    width: 100%;
+    height: 0.5rem;
+    margin-top: $space-xs;
+  }
+
+  &__check,
+  &__activity-marker {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+  }
+
+  &__activity-marker {
+    border: 2px solid rgba($color-primary, 0.25);
+    background: $color-surface;
+  }
+}
+
+@keyframes dashboard-skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .dashboard-skeleton {
+    padding: $space-lg $space-md;
+
+    &__header-action {
+      width: 3rem;
+    }
+
+    &__summary-card {
+      padding: $space-md;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-skeleton__line {
+    animation: none;
+  }
+}
