@@ -66,6 +66,13 @@
     max-width: $container-md;
     margin-bottom: $space-md;
   }
+
+  &__grid {
+    margin-top: $space-lg;
+    display: flex;
+    justify-content: safe center;
+    gap: $space-sm;
+  }
 }
 
 // Benefits & Functionalities section
