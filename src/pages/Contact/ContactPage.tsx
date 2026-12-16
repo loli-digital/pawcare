@@ -27,15 +27,14 @@ const ContactPage = () => {
           <h2>Correo electrónico</h2>
 
           <p>
-            Para cualquier consulta puedes escribir a:
+            Para cualquier consulta puedes enviar un correo electrónico a
+            <a
+              className="contact__email"
+              href="mailto:loli.guerrero.dev@gmail.com"
+            >
+              loli.guerrero.dev@gmail.com
+            </a>
           </p>
-
-          <a
-            className="contact__email"
-            href="mailto:loli.guerrero.dev@gmail.com"
-          >
-            loli.guerrero.dev@gmail.com
-          </a>
         </section>
 
         <section className="contact__section">
@@ -53,7 +52,7 @@ const ContactPage = () => {
 
           <p>
             PawCare está en constante evolución. Cualquier idea o sugerencia
-            para mejorar la experiencia de los propietarios y el cuidado de las
+            para mejorar la experiencia y el cuidado de las
             mascotas será bienvenida.
           </p>
         </section>
