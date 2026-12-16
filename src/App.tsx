@@ -3,7 +3,6 @@ import {
   DashboardSkeleton,
   PetFormSkeleton,
   LandingPageSkeleton,
-  Sidebar,
   ScrollToTop,
 } from "@/components";
 import { PublicLayout } from "./layouts/PublicLayout";
@@ -116,13 +115,7 @@ function App() {
         </Route>
 
         {/* Dashboard */}
-        <Route
-          element={
-            <PrivateLayout>
-              <Sidebar />
-            </PrivateLayout>
-          }
-        >
+        <Route element={<PrivateLayout />}>
           <Route
             path="/dashboard"
             element={
@@ -131,6 +124,7 @@ function App() {
               </Suspense>
             }
           />
+
           <Route
             path="/pets/new"
             element={
@@ -139,6 +133,7 @@ function App() {
               </Suspense>
             }
           />
+
           <Route
             path="/pets/:petId/edit"
             element={
