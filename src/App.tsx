@@ -1,21 +1,32 @@
 import "./App.css";
-import { LandingPageSkeleton, ScrollToTop } from "@/components";
+import {
+  DashboardSkeleton,
+  PetFormSkeleton,
+  LandingPageSkeleton,
+  ScrollToTop,
+} from "@/components";
 import { PublicLayout } from "./layouts/PublicLayout";
+import { PrivateLayout } from "./layouts/PrivateLayout";
 
 import { Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
 
 // Landing Page
-const LandingPage = lazy(() => import("./pages/Landing/LandingPage"));
+const LandingPage = lazy(() => import("./pages/public/Landing/LandingPage"));
 
 // Legal
-const Privacy = lazy(() => import("./pages/Privacy/PrivacyPage"));
-const Terms = lazy(() => import("./pages/Terms/TemsPage"));
-const Contact = lazy(() => import("./pages/Contact/ContactPage"));
+const Privacy = lazy(() => import("./pages/public/Privacy/PrivacyPage"));
+const Terms = lazy(() => import("./pages/public/Terms/TemsPage"));
+const Contact = lazy(() => import("./pages/public/Contact/ContactPage"));
 
 // Login & Register
-const Login = lazy(() => import("./pages/Login/Login"));
-const Register = lazy(() => import("./pages/Register/Register"));
+const Login = lazy(() => import("./pages/public/Login/Login"));
+const Register = lazy(() => import("./pages/public/Register/Register"));
+
+// Dashboard
+const Dashboard = lazy(() => import("./pages/app/Dashboard/Dashboard"));
+const NewPetPage = lazy(() => import("./pages/app/Pets/NewPetPage"));
+const EditPetPage = lazy(() => import("./pages/app/Pets/EditPetPage"));
 
 function App() {
   return (
@@ -98,6 +109,34 @@ function App() {
                 }
               >
                 <Contact />
+              </Suspense>
+            }
+          />
+        </Route>
+
+        {/* Dashboard */}
+        <Route element={<PrivateLayout />}>
+          <Route
+            path="/dashboard"
+            element={
+              <Suspense fallback={<DashboardSkeleton />}>
+                <Dashboard />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/pets/new"
+            element={
+              <Suspense fallback={<PetFormSkeleton mode="basic" />}>
+                <NewPetPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/pets/:petId/edit"
+            element={
+              <Suspense fallback={<PetFormSkeleton mode="full" />}>
+                <EditPetPage />
               </Suspense>
             }
           />
