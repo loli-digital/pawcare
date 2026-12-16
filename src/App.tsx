@@ -29,6 +29,10 @@ const NewPetPage = lazy(() => import("./pages/app/Pets/NewPetPage"));
 const EditPetPage = lazy(() => import("./pages/app/Pets/EditPetPage"));
 
 function App() {
+  const handleLogout = () => {
+    console.log("Cerrar sesión pendiente de implementar");
+  };
+  
   return (
     <>
       <ScrollToTop />
@@ -115,7 +119,7 @@ function App() {
         </Route>
 
         {/* Dashboard */}
-        <Route element={<PrivateLayout />}>
+        <Route element={<PrivateLayout onLogout={handleLogout} />}>
           <Route
             path="/dashboard"
             element={
