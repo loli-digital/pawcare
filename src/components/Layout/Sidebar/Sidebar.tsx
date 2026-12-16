@@ -4,8 +4,8 @@ import {
   House,
   PawPrint,
   Settings,
-  SlidersHorizontal,
   UserRound,
+  LogOut,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import "./Sidebar.scss";
@@ -18,10 +18,13 @@ const primaryLinks = [
 ];
 
 const accountLinks = [
-  { label: "Ajustes", to: "/settings", icon: SlidersHorizontal },
   { label: "Mi perfil", to: "/profile", icon: UserRound },
   { label: "Configuración", to: "/configuration", icon: Settings },
 ];
+
+interface SidebarProps {
+  onLogout: () => void | Promise<void>;
+}
 
 function renderLink({
   label,
@@ -44,7 +47,7 @@ function renderLink({
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ onLogout }: SidebarProps) {
   return (
     <aside className="sidebar" aria-label="Menú de la aplicación">
       <nav className="sidebar__navigation" aria-label="Navegación principal">
@@ -54,6 +57,14 @@ export function Sidebar() {
       <nav className="sidebar__account" aria-label="Cuenta y configuración">
         <ul className="sidebar__list">{accountLinks.map(renderLink)}</ul>
       </nav>
+      <button
+        type="button"
+        className="sidebar__link sidebar__logout"
+        onClick={() => void onLogout()}
+      >
+        <LogOut size={20} aria-hidden="true" />
+        <span>Cerrar sesión</span>
+      </button>
     </aside>
   );
 }
