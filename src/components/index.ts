@@ -7,3 +7,4 @@ export { EmptyState } from "./dashboard/EmptyState/EmptyState";
 export { DashboardSkeleton } from "./Skeleton/DashboardSkeleton";
 export { PetForm } from "./dashboard/Pets/PetForm";
 export { PetFormSkeleton } from "./Skeleton/PetFormSkeleton";
+export { Sidebar } from "./Layout/Sidebar/Sidebar";
