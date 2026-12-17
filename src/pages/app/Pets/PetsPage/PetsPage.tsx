@@ -1,4 +1,4 @@
-import { PetCard } from "@/components";
+import { NewPetCard, PetCard } from "@/components";
 import "./PetsPage.scss";
 
 export function PetsPage() {
@@ -30,6 +30,7 @@ export function PetsPage() {
           {pets.map((pet) => (
             <PetCard key={pet.id} {...pet} />
           ))}
+          <NewPetCard />
         </div>
       </div>
     </section>
