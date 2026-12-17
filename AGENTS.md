@@ -41,6 +41,8 @@ La aplicación está pensada para uso real y requiere autenticación para accede
 - Inspirado en Linear, Notion y Stripe.
 - No debe parecer una clínica veterinaria tradicional.
 - No debe parecer una aplicación infantil.
+- Usar siempre @include
+- Tener en cuenta la accesibilidad
 
 ## Modo claro
 
