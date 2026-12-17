@@ -1,6 +1,7 @@
 import "./App.css";
 import {
   DashboardSkeleton,
+  PetPageSkeleton,
   PetFormSkeleton,
   LandingPageSkeleton,
   ScrollToTop,
@@ -25,8 +26,9 @@ const Register = lazy(() => import("./pages/public/Register/Register"));
 
 // Dashboard
 const Dashboard = lazy(() => import("./pages/app/Dashboard/Dashboard"));
-const NewPetPage = lazy(() => import("./pages/app/Pets/NewPetPage"));
-const EditPetPage = lazy(() => import("./pages/app/Pets/EditPetPage"));
+const PetsPage = lazy(() => import("./pages/app/Pets/PetsPage/PetsPage"));
+const NewPetPage = lazy(() => import("./pages/app/Pets/NewPetPage/NewPetPage"));
+const EditPetPage = lazy(() => import("./pages/app/Pets/EditPetPage/EditPetPage"));
 
 function App() {
   const handleLogout = () => {
@@ -125,6 +127,15 @@ function App() {
             element={
               <Suspense fallback={<DashboardSkeleton />}>
                 <Dashboard />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/pets"
+            element={
+              <Suspense fallback={<PetPageSkeleton />}>
+                <PetsPage />
               </Suspense>
             }
           />
