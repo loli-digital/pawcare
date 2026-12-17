@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import "./PetCard.scss";
 
-interface PetCardProps {
+type PetCardProps = {
   id: string;
   name: string;
   breed: string;
@@ -9,7 +9,8 @@ interface PetCardProps {
   age: number;
   weight?: number;
   photo?: string;
-}
+  variant?: "dashboard" | "list";
+};
 
 export function PetCard({
   id,
@@ -19,50 +20,56 @@ export function PetCard({
   age,
   weight,
   photo,
+  variant = "list",
 }: PetCardProps) {
   return (
     <article className="pet-card">
-      {photo && (
-        <img
-          src={photo}
-          alt={`Foto de ${name}`}
-          className="pet-card__image"
-        />
-      )}
+      <div className="pet-card__photo">
+        {photo ? (
+          <img
+            src={photo}
+            alt={`Foto de ${name}`}
+            className="pet-card__image"
+          />
+        ) : (
+          <span className="pet-card__placeholder" aria-hidden="true">
+            {name.charAt(0).toUpperCase()}
+          </span>
+        )}
+      </div>
 
       <div className="pet-card__content">
-        <h3>{name}</h3>
+        <div className="pet-card__heading">
+          <h3 className="pet-card__name">{name}</h3>
+          <p className="pet-card__summary">
+            {sex === "male" ? "Macho" : "Hembra"} · {age}{" "}
+            {age === 1 ? "año" : "años"}
+          </p>
+        </div>
 
-        <dl>
-          <div>
-            <dt>Raza:</dt>
-            <dd>{breed || "Sin especificar"}</dd>
-          </div>
+        <p className="pet-card__breed">{breed || "Sin especificar"}</p>
 
-          <div>
-            <dt>Sexo:</dt>
-            <dd>{sex === "male" ? "Macho" : "Hembra"}</dd>
-          </div>
+        <div className="pet-card__weight">
+          <span>Peso actual:</span>
+          <strong>{weight != null ? `${weight} kg` : "Sin especificar"}</strong>
+        </div>
 
-          <div>
-            <dt>Edad:</dt>
-            <dd>{age} años</dd>
-          </div>
-
-          <div>
-            <dt>Peso:</dt>
-            <dd>
-              {weight != null ? `${weight} kg` : "Sin especificar"}
-            </dd>
-          </div>
-        </dl>
-
-        <Link
-          to={`/pets/${id}/edit`}
-          className="pet-card__edit"
-        >
-          Editar perfil
-        </Link>
+        <div className="pet-card__actions">
+          <Link
+            className="pet-card__action pet-card__action--view"
+            to={`/pets/${id}`}
+          >
+            Ver ficha
+          </Link>
+          {variant === "list" && (
+            <Link
+              className="pet-card__action pet-card__action--edit"
+              to={`/pets/${id}/edit`}
+            >
+              Editar
+            </Link>
+          )}
+        </div>
       </div>
     </article>
   );
