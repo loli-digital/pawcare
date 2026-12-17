@@ -1,4 +1,5 @@
 import { EmptyState, PetCard, NewPetCard } from "@/components";
+import { PawPrint } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./Dashboard.scss";
 
@@ -31,11 +32,19 @@ function Dashboard() {
     <main className="dashboard">
       {/* Mascotas */}
       <section className="dashboard__pets">
-        <h2 className="dashboard__title">Mis mascotas</h2>
+        <h2 className="dashboard__title">
+          <PawPrint
+            className="dashboard__title-icon"
+            size={30}
+            strokeWidth={2}
+            aria-hidden="true"
+          />
+          <span>Mis mascotas</span>
+        </h2>
 
         <div className="pets-grid">
           {pets.slice(0, 3).map((pet) => (
-            <PetCard key={pet.id} {...pet} />
+            <PetCard key={pet.id} {...pet} variant="dashboard" />
           ))}
           <NewPetCard />
         </div>
