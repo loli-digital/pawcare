@@ -1,4 +1,4 @@
-import { EmptyState, PetCard } from "@/components";
+import { EmptyState, PetCard, NewPetCard } from "@/components";
 import { Link } from "react-router-dom";
 import "./Dashboard.scss";
 
@@ -29,6 +29,7 @@ function Dashboard() {
 
   return (
     <main className="dashboard">
+      {/* Mascotas */}
       <section className="dashboard__pets">
         <h2 className="dashboard__title">Mis mascotas</h2>
 
@@ -36,6 +37,7 @@ function Dashboard() {
           {pets.slice(0, 3).map((pet) => (
             <PetCard key={pet.id} {...pet} />
           ))}
+          <NewPetCard />
         </div>
 
         <Link className="dashboard__link" to="/pets">
