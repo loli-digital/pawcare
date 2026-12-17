@@ -1,0 +1,42 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+.pets-page {
+  min-height: calc(100vh - 4.5rem);
+  padding: clamp($space-xl, 5vw, $space-3xl) $space-md;
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      rgba($color-primary, 0.06),
+      transparent 55%
+    ),
+    $color-bg;
+}
+
+.pets-page__content {
+  width: 100%;
+  max-width: $container-xl;
+  margin: 0 auto;
+}
+
+.pets-page__title {
+  margin: 0 0 $space-xl;
+  color: $color-text;
+  font-size: clamp(1.75rem, 4vw, $font-size-h2-desktop);
+  line-height: $h2-line-height;
+  text-align: left;
+}
+
+.pets-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-lg;
+
+  @include mobile-xl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include laptop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
