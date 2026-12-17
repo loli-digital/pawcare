@@ -1,20 +1,18 @@
 @use "@/styles/abstracts/variables" as *;
 
 .new-pet-card {
-  min-width: 0;
-  min-height: 17rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  width: 90%;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  justify-items: center;
   gap: $space-md;
-  padding: $space-lg;
+  padding: $space-sm;
   border: 2px dashed $color-border;
   border-radius: $radius-l;
-  background-color: rgba($color-surface, 0.7);
+  background-color: $color-surface;
   color: $color-text-secondary;
   text-align: center;
-  text-decoration: none;
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
@@ -30,20 +28,11 @@
     transform: translateY(-2px);
   }
 
-  &:focus-visible {
-    border-color: $color-primary;
-    outline: 3px solid rgba($color-primary, 0.25);
-    outline-offset: 3px;
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
 }
 
 .new-pet-card__icon {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -51,9 +40,6 @@
   border-radius: 50%;
   background-color: rgba($color-primary, 0.08);
   color: $color-primary;
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1;
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
@@ -67,15 +53,54 @@
 }
 
 .new-pet-card__label {
-  color: inherit;
-  font-size: 1rem;
+  margin: 0;
+  color: $color-text;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: $h3-line-height;
 }
 
+.new-pet-card__description {
+  max-width: 20rem;
+  margin: 0;
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+  line-height: $line-height-body;
+}
+
+.new-pet-card__action {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: $space-xs;
+  padding: 0 $space-lg;
+  border-radius: $radius-s;
+  background-color: $color-primary;
+  color: $color-surface;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background-color: $color-primary-hover;
+    box-shadow: $shadow-s;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($color-primary, 0.3);
+    outline-offset: 3px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .new-pet-card,
-  .new-pet-card__icon {
+  .new-pet-card__icon,
+  .new-pet-card__action {
     transition: none;
   }
 }
