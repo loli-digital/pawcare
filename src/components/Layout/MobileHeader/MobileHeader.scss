@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: space-between;
   gap: $space-md;
-  padding: 0 $space-md;
+  padding: $space-sm $space-md;
   border-bottom: 1px solid $color-border;
   background-color: rgba($color-surface, 0.96);
   backdrop-filter: blur(12px);
@@ -23,11 +23,12 @@
     display: inline-flex;
     align-items: center;
     gap: $space-sm;
-    color: $color-text;
+    color: $color-primary;
     font-size: 1.125rem;
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
+    transition: color 0.2s ease;
 
     &:hover {
       color: $color-primary;
@@ -38,5 +39,9 @@
       outline: 3px solid rgba($color-primary, 0.3);
       outline-offset: 4px;
     }
+  }
+
+  &__logo-icon {
+    flex: 0 0 auto;
   }
 }
